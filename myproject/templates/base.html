@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PharmaPulse &bull; Pharmacy Management{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar-pharma {
+            background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+            box-shadow: 0 4px 20px rgba(6, 95, 70, 0.15);
+        }
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .btn-pharma {
+            background-color: #059669;
+            color: white;
+            border: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+        .btn-pharma:hover {
+            background-color: #047857;
+            color: white;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+        }
+        .metric-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            background: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-pharma sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center text-white fw-bold fs-4" href="{% url 'dashboard' %}">
+                <i class="bi bi-capsule-pill me-2 text-warning fs-3"></i> PharmaPulse
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+                <i class="bi bi-list fs-2 text-white"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navMain">
+                <ul class="navbar-nav me-auto ms-lg-4 mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-1"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'medicine_list' %}"><i class="bi bi-box-seam me-1"></i> Stock Inventory</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'add_medicine' %}"><i class="bi bi-plus-circle me-1"></i> Add Medicine</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'damaged_stock' %}"><i class="bi bi-shield-x me-1"></i> Damaged / Return</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'pos_billing' %}"><i class="bi bi-receipt-cutoff me-1"></i> POS Billing</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-white text-success px-3 py-2 rounded-pill fw-bold">
+                        <i class="bi bi-circle-fill text-success me-1 small"></i> Store Open
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4 flex-grow-1">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show rounded-3 shadow-sm border-0" role="alert">
+                    <i class="bi bi-info-circle me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="bg-white border-top py-3 text-center text-muted small mt-auto">
+        <div class="container">
+            &copy; 2026 PharmaPulse ERP &bull; Intelligent Pharmacy Healthcare System
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Update {{ medicine.name }} | PharmaPulse{% endblock %}
+
+{% block content %}
+<div class="container py-3" style="max-width: 820px;">
+    <div class="card border-0 shadow-sm rounded-4 bg-white p-4 p-md-5">
+        <div class="border-bottom pb-3 mb-4 d-flex justify-content-between align-items-center">
+            <div>
+                <h3 class="fw-bold text-dark mb-1"><i class="bi bi-pencil-square text-primary me-2"></i>Update {{ medicine.name }}</h3>
+                <p class="text-secondary small mb-0">Modify batch quantity, price, or storage shelf</p>
+            </div>
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fw-bold">
+                Batch: {{ medicine.batch_no }}
+            </span>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold text-secondary">Medicine Name</label>
+                    <input type="text" class="form-control" name="name" value="{{ medicine.name }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold text-secondary">Brand</label>
+                    <input type="text" class="form-control" name="brand" value="{{ medicine.brand|default:'' }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-secondary">Category</label>
+                    <select class="form-select" name="category">
+                        {% for key, val in categories %}
+                            <option value="{{ key }}" {% if medicine.category == key %}selected{% endif %}>{{ val }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-secondary">Batch Number</label>
+                    <input type="text" class="form-control" name="batch_no" value="{{ medicine.batch_no }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-secondary">Rack Location</label>
+                    <input type="text" class="form-control" name="rack_location" value="{{ medicine.rack_location|default:'' }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-secondary">Quantity (Units)</label>
+                    <input type="number" class="form-control" name="quantity" value="{{ medicine.quantity }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-secondary">Cost Price (₹)</label>
+                    <input type="number" step="0.01" class="form-control" name="cost_price" value="{{ medicine.cost_price }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-secondary">Selling Price MRP (₹)</label>
+                    <input type="number" step="0.01" class="form-control" name="selling_price" value="{{ medicine.selling_price }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-bold text-secondary">Expiry Date</label>
+                    <input type="date" class="form-control" name="expiry_date" value="{{ medicine.expiry_date|date:'Y-m-d' }}" required>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4 pt-3 border-top">
+                <button type="submit" class="btn btn-pharma px-4">
+                    <i class="bi bi-check2-circle me-1"></i> Update Changes
+                </button>
+                <a href="{% url 'medicine_list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

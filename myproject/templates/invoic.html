@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Invoice #{{ bill.id }} | PharmaPulse{% endblock %}
+
+{% block content %}
+<div class="container py-3" style="max-width: 680px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <a href="{% url 'pos_billing' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> New Bill</a>
+        <button onclick="window.print()" class="btn btn-pharma btn-sm"><i class="bi bi-printer me-1"></i> Print Invoice</button>
+    </div>
+
+    <!-- Bill Card -->
+    <div class="card border-0 shadow rounded-4 bg-white p-4 p-md-5">
+        <div class="text-center border-bottom pb-3 mb-3">
+            <h4 class="fw-bold text-dark mb-0">PharmaPulse Medical Store</h4>
+            <p class="text-muted small mb-0">Govt. Drug License: DL-9920194827<br>Main Market, Station Road</p>
+        </div>
+
+        <div class="row g-2 mb-3 small">
+            <div class="col-6">
+                <strong>Invoice ID:</strong> #{{ bill.id }}<br>
+                <strong>Date:</strong> {{ bill.created_at|date:"d M Y, h:i A" }}
+            </div>
+            <div class="col-6 text-end">
+                <strong>Customer:</strong> {{ bill.customer_name }}<br>
+                <strong>Phone:</strong> {{ bill.customer_phone|default:"N/A" }}<br>
+                {% if bill.doctor_name %}<strong>Doctor:</strong> {{ bill.doctor_name }}{% endif %}
+            </div>
+        </div>
+
+        <table class="table table-bordered align-middle mb-3">
+            <thead class="table-light small">
+                <tr>
+                    <th>Item Description</th>
+                    <th class="text-center">Qty</th>
+                    <th class="text-end">Rate</th>
+                    <th class="text-end">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in bill.items.all %}
+                <tr>
+                    <td>
+                        <span class="fw-semibold text-dark">{{ item.medicine.name }}</span>
+                        <small class="text-muted d-block">Batch: {{ item.medicine.batch_no }}</small>
+                    </td>
+                    <td class="text-center">{{ item.quantity }}</td>
+                    <td class="text-end">₹{{ item.unit_price }}</td>
+                    <td class="text-end fw-bold">₹{{ item.total_price }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="alert alert-success d-flex justify-content-between align-items-center mb-3">
+            <strong class="text-uppercase">Total Payable (Cash/UPI)</strong>
+            <h4 class="fw-bold mb-0 text-success">₹{{ bill.total_amount }}</h4>
+        </div>
+
+        <p class="text-center text-muted small mb-0">Thank you for visiting! Get well soon.<br>Medicines once sold cannot be returned without original cash memo.</p>
+    </div>
+</div>
+{% endblock %}
